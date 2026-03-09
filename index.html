@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интерактивное поздравление с 8 марта</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fce4e4 0%, #f8d5e3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Декоративные цветы по углам */
+        body::before {
+            content: "🌸";
+            font-size: 5rem;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            opacity: 0.2;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "🌷";
+            font-size: 5rem;
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.2;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 50px 50px 50px 50px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(255, 105, 180, 0.2);
+            padding: 40px 35px;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        h1 {
+            color: #b23b6d;
+            font-size: 2.4rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-shadow: 3px 3px 0 #ffe2f0;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        h1 span {
+            font-size: 2.8rem;
+            animation: sway 2.5s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 16px 22px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 60px;
+            outline: none;
+            font-family: inherit;
+            transition: 0.2s;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 8px rgba(255, 140, 200, 0.15);
+            margin: 12px 0;
+            border: 2px solid transparent;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff99cc;
+            box-shadow: 0 0 0 4px rgba(255, 153, 204, 0.3);
+            background: white;
+        }
+
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b23b6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 20px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #ffb3c6;
+            color: #591c38;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 8px 0 #d48c9c, 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            transition: 0.1s ease;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #ffa5bb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #d48c9c, 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #d48c9c, 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .greeting-box {
+            background: rgba(255, 240, 245, 0.8);
+            border-radius: 70px 70px 70px 70px;
+            padding: 30px 20px;
+            margin-top: 30px;
+            border: 3px dashed #ffa5c3;
+            font-size: 1.7rem;
+            color: #992d5c;
+            line-height: 1.4;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+            box-shadow: inset 0 2px 10px rgba(255, 200, 220, 0.5);
+            transition: 0.4s;
+        }
+
+        .flower-decor {
+            font-size: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0 5px;
+            opacity: 0.8;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #c9638b;
+            font-size: 1.2rem;
+            font-style: italic;
+            text-shadow: 0 2px 5px white;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <span>🌷</span> Создание поздравления <span>🌷</span>
+        </h1>
+
+        <div class="flower-decor">
+            <span>🌺</span> <span>🌸</span> <span>🌼</span> <span>🌹</span>
+        </div>
+
+        <input type="text" id="nameInput" placeholder="Введите имя (например, Елена)" value="">
+
+        <select id="relationSelect">
+            <option value="мама">Мама</option>
+            <option value="бабушка">Бабушка</option>
+        </select>
+
+        <button id="createBtn">Создать поздравление 💐</button>
+
+        <div id="greetingMessage" class="greeting-box">
+            🌷 Тут появится поздравление 🌷
+        </div>
+
+        <footer>С любовью, 8 марта</footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('nameInput');
+            const relationSelect = document.getElementById('relationSelect');
+            const createBtn = document.getElementById('createBtn');
+            const greetingDiv = document.getElementById('greetingMessage');
+
+            // Массив тёплых поздравлений (место для вставки имени и обращения)
+            const greetings = [
+                "С 8 марта, {relation} {name}! Пусть каждый день дарит нежность, цветы и улыбки! 🌷",
+                "Поздравляю с Международным женским днём, {relation} {name}! Желаю весеннего настроения и исполнения желаний! ✨",
+                "Дорогая {relation} {name}! С праздником весны! Оставайся такой же прекрасной и лучезарной! ☀️",
+                "Пусть этот мартовский день принесёт море цветов и тепла, {relation} {name}! С 8 марта! 💐",
+                "{relation} {name}, от всей души поздравляю с 8 марта! Счастья, здоровья, любви и радости! 🌹",
+                "С праздником, {relation} {name}! Пусть в душе всегда цветёт весна, а глаза сияют счастьем! 🌸",
+                "Прекрасная {relation} {name}! Поздравляю с 8 марта! Желаю, чтобы каждый день был таким же ярким, как первые тюльпаны! 🌷"
+            ];
+
+            // Функция для форматирования имени (первая буква заглавная, остальные строчные)
+            function formatName(name) {
+                if (!name) return '';
+                return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+            }
+
+            // Функция генерации случайного поздравления
+            function generateRandomGreeting() {
+                const rawName = nameInput.value.trim();
+                const relation = relationSelect.value; // 'мама' или 'бабушка'
+                const formattedName = formatName(rawName);
+
+                // Выбираем случайный шаблон из массива
+                const randomIndex = Math.floor(Math.random() * greetings.length);
+                let template = greetings[randomIndex];
+
+                // Заменяем {relation} на выбранное обращение (с маленькой буквы, как в шаблоне)
+                // Но если имя не введено, убираем лишние пробелы
+                let relationText = relation; // "мама" или "бабушка"
+
+                let greeting = template.replace('{relation}', relationText);
+
+                if (formattedName) {
+                    greeting = greeting.replace('{name}', formattedName);
+                } else {
+                    // Если имя не введено, убираем пробел перед именем и само имя
+                    greeting = greeting.replace(' {name}', '').replace('{name}', '');
+                    // Дополнительно убираем возможные двойные пробелы
+                    greeting = greeting.replace(/\s+/g, ' ').trim();
+                }
+
+                // Делаем первую букву поздравления заглавной (на всякий случай)
+                greeting = greeting.charAt(0).toUpperCase() + greeting.slice(1);
+
+                return greeting;
+            }
+
+            // Обновляет текст в блоке
+            function updateGreeting() {
+                const newGreeting = generateRandomGreeting();
+                greetingDiv.textContent = newGreeting;
+            }
+
+            // Показываем первое поздравление сразу (чтобы не было пусто)
+            updateGreeting();
+
+            // Обработчик на кнопку
+            createBtn.addEventListener('click', updateGreeting);
+
+            // По нажатию Enter в поле имя тоже срабатывает (удобно)
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    updateGreeting();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
